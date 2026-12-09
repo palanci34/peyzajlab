@@ -1,0 +1,28 @@
+backend:
+  name: git-gateway
+  branch: main # Depondaki ana dalın adı main veya master olarak değişebilir
+
+media_folder: "img"
+public_folder: "/img"
+
+collections:
+  - name: "anasayfa"
+    label: "Anasayfa & Kampanya Yönetimi"
+    folder: "content"
+    create: false
+    slug: "anasayfa-icerik"
+    fields:
+      - {label: "Kampanya Başlığı", name: "kampanya_baslik", widget: "string"}
+      - {label: "Kampanya Detayı", name: "kampanya_detay", widget: "string"}
+      - {label: "Baskın İfade (450 TL/m²)", name: "fiyat", widget: "string"}
+      - {label: "Hakkımızda Yazısı", name: "hakkimizda", widget: "text"}
+
+  - name: "paketler"
+    label: "Kapsam Paketleri"
+    folder: "content/paketler"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Paket Adı", name: "title", widget: "string"}
+      - {label: "Açıklama", name: "description", widget: "text"}
+      - {label: "Maddeler (Alt alta yaz)", name: "items", widget: "list"}

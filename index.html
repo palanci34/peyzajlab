@@ -1,0 +1,224 @@
+<!-- PEYZAJLAB AI KEŞİF ASİSTANI BAŞLANGIÇ -->
+<style>
+  #peyzajlab-chat-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    font-family: inherit;
+  }
+  #peyzajlab-chat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d4427;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(4, 22, 11, 0.28);
+  }
+  #peyzajlab-chat-panel {
+    display: none;
+    flex-direction: column;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 440px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(4, 22, 11, 0.22);
+    margin-bottom: 12px;
+  }
+  #peyzajlab-chat-panel.open {
+    display: flex;
+  }
+  #peyzajlab-chat-header {
+    background: #062314;
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #peyzajlab-chat-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #peyzajlab-chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .pl-msg {
+    padding: 9px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .pl-msg.bot {
+    background: #ecfdf5;
+    color: #062314;
+    align-self: flex-start;
+  }
+  .pl-msg.user {
+    background: #0d4427;
+    color: #ffffff;
+    align-self: flex-end;
+  }
+  #peyzajlab-chat-footer {
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #peyzajlab-chat-form {
+    display: flex;
+    gap: 6px;
+  }
+  #peyzajlab-chat-input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  #peyzajlab-chat-send {
+    background: #0d4427;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #peyzajlab-wp-btn {
+    display: block;
+    text-align: center;
+    background: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+</style>
+
+<div id="peyzajlab-chat-widget">
+  <div id="peyzajlab-chat-panel" role="dialog" aria-label="Peyzajlab Keşif Asistanı">
+    <div id="peyzajlab-chat-header">
+      <span>Peyzajlab Keşif Asistanı</span>
+      <button type="button" id="peyzajlab-chat-close" aria-label="Kapat">&times;</button>
+    </div>
+    <div id="peyzajlab-chat-messages">
+      <div class="pl-msg bot">Merhaba! Hangi bölgede, yaklaşık kaç m² alan için nasıl bir peyzaj çalışması planlıyorsunuz?</div>
+    </div>
+    <div id="peyzajlab-chat-footer">
+      <form id="peyzajlab-chat-form">
+        <input type="text" id="peyzajlab-chat-input" placeholder="Bölge, m² veya talebinizi yazın..." required />
+        <button type="submit" id="peyzajlab-chat-send">Gönder</button>
+      </form>
+      <a id="peyzajlab-wp-btn" href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noopener noreferrer">
+        Özetle WhatsApp'a Aktar
+      </a>
+    </div>
+  </div>
+  <button type="button" id="peyzajlab-chat-toggle">Keşif Asistanı</button>
+</div>
+
+<script>
+  (function () {
+    const WHATSAPP_NUMBER = "905074470007"; // Kendi numaranı yaz
+    const toggleBtn = document.getElementById("peyzajlab-chat-toggle");
+    const closeBtn = document.getElementById("peyzajlab-chat-close");
+    const panel = document.getElementById("peyzajlab-chat-panel");
+    const form = document.getElementById("peyzajlab-chat-form");
+    const input = document.getElementById("peyzajlab-chat-input");
+    const messagesEl = document.getElementById("peyzajlab-chat-messages");
+    const wpBtn = document.getElementById("peyzajlab-wp-btn");
+
+    const history = [];
+
+    function updateWhatsAppLink() {
+      const summaryLines = history
+        .map((m) => (m.role === "user" ? "Müşteri: " : "Asistan: ") + m.text)
+        .join("\n");
+      const text = encodeURIComponent(
+        summaryLines
+          ? "Merhaba Peyzajlab, keşif talebim:\n" + summaryLines
+          : "Merhaba Peyzajlab, peyzaj keşfi için bilgi almak istiyorum."
+      );
+      wpBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    }
+
+    function appendMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = "pl-msg " + (role === "user" ? "user" : "bot");
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) input.focus();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      panel.classList.remove("open");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage("user", text);
+      history.push({ role: "user", text });
+      updateWhatsAppLink();
+      input.value = "";
+      input.disabled = true;
+
+      try {
+        const res = await fetch("/.netlify/functions/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, history: history.slice(0, -1) }),
+        });
+        const data = await res.json();
+        const reply = data.reply || data.error || "Yanıt alınamadı.";
+        appendMessage("bot", reply);
+        history.push({ role: "model", text: reply });
+        updateWhatsAppLink();
+      } catch (err) {
+        appendMessage("bot", "Bağlantı sırasında bir sorun oluştu. WhatsApp üzerinden doğrudan yazabilirsiniz.");
+      } finally {
+        input.disabled = false;
+        input.focus();
+      }
+    });
+
+    updateWhatsAppLink();
+  })();
+</script>
+<!-- PEYZAJLAB AI KEŞİF ASİSTANI BİTİŞ -->a

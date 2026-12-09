@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peyzajlab.com | Doğayı Yaşam Alanınıza İşliyoruz</title>
+  <meta name="description" content="Rulo çim serimi, zemin tesviyesi, çiçek/bitki ekimi ve dekoratif taş süslemeleri. Merkez Ofis: Küçükçekmece / İstanbul, Çalışma Bölgesi: Tekirdağ." />
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --surface-soft: #eef3ee;
+      --ink: #132218;
+      --muted: #4b5d52;
+      --primary: #1b5e32;
+      --primary-dark: #103d20;
+      --accent: #4aa657;
+      --border: #dce5de;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(16, 61, 32, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(27, 94, 50, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(135deg, #103d20 0%, #1b5e32 62%, #297a43 100%);
+      color: #fff;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .region-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .region-item + .region-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .region-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.8;
+    }
+
+    .region-value {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Packages */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .pill {
+      align-self: flex-start;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .note-banner {
+      margin-top: 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .info-row {
+      margin-bottom: 16px;
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      min-height: 22px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .steps,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-name">PEYZAJLAB.COM</span>
+        <span class="brand-sub">Doğayı yaşam alanınıza işliyoruz</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#paketler">Kapsam Paketleri</a>
+        <a href="#surec">Çalışma Süreci</a>
+        <a href="#kesif">Keşif &amp; Teklif</a>
+      </nav>
+      <a href="#kesif" class="btn btn-primary">Ücretsiz Keşif Al</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Doğayı yaşam alanınıza işliyoruz</span>
+        <h1>Bahçenizi ve Dış Alanlarınızı Planlı ve Temiz Şekilde Hazırlıyoruz</h1>
+        <p>
+          Rulo çim serimi, zemin tesviyesi, çiçek ve bitki ekimi ile dekoratif taş süslemelerinde
+          sahada keşif yapıyor, ihtiyaca uygun kapsamla net ve anlaşılır teklif sunuyoruz.
+        </p>
+        <div class="hero-actions">
+          <a href="#kesif" class="btn btn-primary">Keşif &amp; Teklif İste</a>
+          <a href="#paketler" class="btn btn-secondary">Kapsam Paketlerini İncele</a>
+        </div>
+      </div>
+
+      <div class="region-box">
+        <div class="region-item">
+          <div class="region-label">Merkez Ofis</div>
+          <div class="region-value">Küçükçekmece / İstanbul</div>
+        </div>
+        <div class="region-item">
+          <div class="region-label">Aktif Saha Çalışma Bölgesi</div>
+          <div class="region-value">Tekirdağ ve Çevresi</div>
+        </div>
+        <div class="region-item">
+          <div class="region-label">İletişim ve Keşif</div>
+          <div class="region-value">Müslüm Palancı — Keşif ve Teklif Sorumlusu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paketler">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">İhtiyaca Göre Kurgu</div>
+        <h2>Kapsam Paketleri</h2>
+        <p>
+          Her bahçenin zemini, eğimi ve metrekaresi farklı olduğu için sabit tek fiyat yerine
+          ihtiyacınıza en uygun kapsamı seçip sahadaki keşfe göre net teklif çıkarıyoruz.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="pill">KAPSAM 01</span>
+            <h3>Temel Serim &amp; Tesviye</h3>
+            <p>Zemin düzenlemesi ve hazır rulo çim serimiyle hızlı, temiz ve düzenli çim alan oluşturmak isteyenler için.</p>
+            <ul>
+              <li>Yüzey temizliği ve zemin tesviye hazırlığı</li>
+              <li>Hazır rulo çim serimi ve sıkıştırma</li>
+              <li>İlk uygulama kontrolü</li>
+            </ul>
+          </div>
+          <a href="#kesif" class="btn btn-secondary" onclick="selectPackage('Temel Serim & Tesviye')">Bu Kapsam İçin Teklif Al</a>
+        </article>
+
+        <article class="card featured">
+          <div>
+            <span class="pill">EN ÇOK TERCİH EDİLEN</span>
+            <h3>Bahçe Yenileme (Çim + Bitki/Çiçek)</h3>
+            <p>Rulo çim uygulamasına mevsimlik çiçek ve bitki ekimi eklenerek bahçeye renk ve canlılık kazandıran kapsam.</p>
+            <ul>
+              <li>Zemin tesviyesi ve hazır rulo çim serimi</li>
+              <li>Mevsimlik çiçek ve uygun bitki dikimi</li>
+              <li>Alan bütünlüğüne uygun yerleşim</li>
+            </ul>
+          </div>
+          <a href="#kesif" class="btn btn-primary" onclick="selectPackage('Bahçe Yenileme (Çim + Bitki/Çiçek)')">Bu Kapsam İçin Teklif Al</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">KAPSAM 03</span>
+            <h3>Komple Dış Mekan Düzenleme</h3>
+            <p>Rulo çim, çiçek/bitki ekimi ve dekoratif taş süslemelerini bir arada isteyen bahçe ve villa projeleri için.</p>
+            <ul>
+              <li>Zemin tesviyesi, rulo çim ve bitki/çiçek ekimi</li>
+              <li>Dekoratif taş ve kaya süsleme uygulamaları</li>
+              <li>Bütünsel görünüm ve teslim düzeni</li>
+            </ul>
+          </div>
+          <a href="#kesif" class="btn btn-secondary" onclick="selectPackage('Komple Dış Mekan Düzenleme')">Bu Kapsam İçin Teklif Al</a>
+        </article>
+      </div>
+
+      <div class="note-banner">
+        <strong>Fiyatlandırma Notu:</strong> Tüm teklifler yerinde keşif, metraj ölçümü ve zemin incelemesi sonrasında netleşir.
+        <strong>Nakliye</strong> ve <strong>sulama sistemi</strong> projeye özel olarak ayrı kalemler halinde planlanır.
+      </div>
+    </div>
+  </section>
+
+  <section id="surec" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Adım Adım İlerleyiş</div>
+        <h2>Nasıl Çalışıyoruz?</h2>
+        <p>Sürpriz kalemlerle karşılaşmamanız için süreci üç net adımda yönetiyoruz.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Yerinde Keşif</h3>
+          <p>Alanı yerinde görüyor, metrajı ölçüyor, zemin durumunu ve erişim/çalışma koşullarını değerlendiriyoruz.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Net Teklif</h3>
+          <p>Seçilen kapsama, metrekareye ve ayrıca değerlendirilen nakliye/sulama kalemlerine göre açık bir teklif sunuyoruz.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Uygulama ve Teslim</h3>
+          <p>Zemin hazırlığı, serim, ekim ve taş düzenlemelerini planlanan kapsamda tamamlayıp alanı teslim ediyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kesif">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Hızlı Başvuru</div>
+        <h2>Keşif ve Teklif Talebi</h2>
+        <p>Bölgenizi, tahmini metrekareyi ve istediğiniz kapsamı bırakın; keşif ve teklif planlaması için dönüş yapalım.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-panel">
+          <div class="info-row">
+            <div class="info-title">Yetkili</div>
+            <div class="info-val">Müslüm Palancı — Keşif ve Teklif Sorumlusu</div>
+          </div>
+          <div class="info-row">
+            <div class="info-title">Merkez Ofis</div>
+            <div class="info-val">Küçükçekmece / İstanbul</div>
+          </div>
+          <div class="info-row">
+            <div class="info-title">Aktif Çalışma Bölgesi</div>
+            <div class="info-val">Tekirdağ</div>
+          </div>
+          <div class="info-row">
+            <div class="info-title">Web Adresi</div>
+            <div class="info-val">peyzajlab.com</div>
+          </div>
+        </div>
+
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Ad Soyad</label>
+              <input id="name" name="name" type="text" placeholder="Adınız Soyadınız" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon</label>
+              <input id="phone" name="phone" type="tel" placeholder="05XX XXX XX XX" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">İlçe / Konum</label>
+              <input id="location" name="location" type="text" placeholder="Örn. Süleymanpaşa, Çorlu, Tekirdağ" required />
+            </div>
+            <div class="form-group">
+              <label for="area">Tahmini Alan (m²)</label>
+              <input id="area" name="area" type="number" min="1" placeholder="Örn. 250" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pkg">İstenen Kapsam</label>
+            <select id="pkg" name="pkg">
+              <option value="Temel Serim & Tesviye">Temel Serim &amp; Tesviye</option>
+              <option value="Bahçe Yenileme (Çim + Bitki/Çiçek)" selected>Bahçe Yenileme (Çim + Bitki/Çiçek)</option>
+              <option value="Komple Dış Mekan Düzenleme">Komple Dış Mekan Düzenleme</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Ek Notlar (Sulama, taş süsleme, zemin durumu)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Zemin durumu, sulama talebi veya merak ettiğiniz detayları yazabilirsiniz..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Keşif ve Teklif Talebi Gönder</button>
+          <div id="formStatus" class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>PEYZAJLAB.COM</strong> — Doğayı yaşam alanınıza işliyoruz</div>
+      <div>Merkez: Küçükçekmece / İstanbul • Saha: Tekirdağ</div>
+    </div>
+  </footer>
+
+  <script>
+    function selectPackage(pkgName) {
+      const select = document.getElementById("pkg");
+      if (select) {
+        select.value = pkgName;
+      }
+    }
+
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const pkg = document.getElementById("pkg").value;
+      const status = document.getElementById("formStatus");
+
+      status.textContent =
+        name + " için (" + location + " / " + pkg + ") keşif talep özeti hazırlandı. Canlı form gönderimi için formu WhatsApp veya e-posta bağlantınıza bağlayabilirsiniz.";
+    });
+  </script>
+
+<!-- PEYZAJLAB AI KEŞİF ASİSTANI BAŞLANGIÇ -->
+<style>
+  #peyzajlab-chat-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    font-family: inherit;
+  }
+  #peyzajlab-chat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d4427;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(4, 22, 11, 0.28);
+  }
+  #peyzajlab-chat-panel {
+    display: none;
+    flex-direction: column;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 440px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(4, 22, 11, 0.22);
+    margin-bottom: 12px;
+  }
+  #peyzajlab-chat-panel.open {
+    display: flex;
+  }
+  #peyzajlab-chat-header {
+    background: #062314;
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #peyzajlab-chat-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #peyzajlab-chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8fafc;
+    font-size: 13px;
+  }
+  .pl-msg {
+    padding: 9px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .pl-msg.bot {
+    background: #ecfdf5;
+    color: #062314;
+    align-self: flex-start;
+  }
+  .pl-msg.user {
+    background: #0d4427;
+    color: #ffffff;
+    align-self: flex-end;
+  }
+  #peyzajlab-chat-footer {
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #peyzajlab-chat-form {
+    display: flex;
+    gap: 6px;
+  }
+  #peyzajlab-chat-input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  #peyzajlab-chat-send {
+    background: #0d4427;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #peyzajlab-wp-btn {
+    display: block;
+    text-align: center;
+    background: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+</style>
+
+<div id="peyzajlab-chat-widget">
+  <div id="peyzajlab-chat-panel" role="dialog" aria-label="Peyzajlab Keşif Asistanı">
+    <div id="peyzajlab-chat-header">
+      <span>Peyzajlab Keşif Asistanı</span>
+      <button type="button" id="peyzajlab-chat-close" aria-label="Kapat">&times;</button>
+    </div>
+    <div id="peyzajlab-chat-messages">
+      <div class="pl-msg bot">Merhaba! Hangi bölgede, yaklaşık kaç m² alan için nasıl bir peyzaj çalışması planlıyorsunuz?</div>
+    </div>
+    <div id="peyzajlab-chat-footer">
+      <form id="peyzajlab-chat-form">
+        <input type="text" id="peyzajlab-chat-input" placeholder="Bölge, m² veya talebinizi yazın..." required />
+        <button type="submit" id="peyzajlab-chat-send">Gönder</button>
+      </form>
+      <a id="peyzajlab-wp-btn" href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noopener noreferrer">
+        Özetle WhatsApp'a Aktar
+      </a>
+    </div>
+  </div>
+  <button type="button" id="peyzajlab-chat-toggle">Keşif Asistanı</button>
+</div>
+
+<script>
+  (function () {
+    const WHATSAPP_NUMBER = "905XXXXXXXXX"; // Kendi numaranı yaz
+    const toggleBtn = document.getElementById("peyzajlab-chat-toggle");
+    const closeBtn = document.getElementById("peyzajlab-chat-close");
+    const panel = document.getElementById("peyzajlab-chat-panel");
+    const form = document.getElementById("peyzajlab-chat-form");
+    const input = document.getElementById("peyzajlab-chat-input");
+    const messagesEl = document.getElementById("peyzajlab-chat-messages");
+    const wpBtn = document.getElementById("peyzajlab-wp-btn");
+
+    const history = [];
+
+    function updateWhatsAppLink() {
+      const summaryLines = history
+        .map((m) => (m.role === "user" ? "Müşteri: " : "Asistan: ") + m.text)
+        .join("\n");
+      const text = encodeURIComponent(
+        summaryLines
+          ? "Merhaba Peyzajlab, keşif talebim:\n" + summaryLines
+          : "Merhaba Peyzajlab, peyzaj keşfi için bilgi almak istiyorum."
+      );
+      wpBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    }
+
+    function appendMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = "pl-msg " + (role === "user" ? "user" : "bot");
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) input.focus();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      panel.classList.remove("open");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage("user", text);
+      history.push({ role: "user", text });
+      updateWhatsAppLink();
+      input.value = "";
+      input.disabled = true;
+
+      try {
+        const res = await fetch("/.netlify/functions/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, history: history.slice(0, -1) }),
+        });
+        const data = await res.json();
+        const reply = data.reply || data.error || "Yanıt alınamadı.";
+        appendMessage("bot", reply);
+        history.push({ role: "model", text: reply });
+        updateWhatsAppLink();
+      } catch (err) {
+        appendMessage("bot", "Bağlantı sırasında bir sorun oluştu. WhatsApp üzerinden doğrudan yazabilirsiniz.");
+      } finally {
+        input.disabled = false;
+        input.focus();
+      }
+    });
+
+    updateWhatsAppLink();
+  })();
+</script>
+<!-- PEYZAJLAB AI KEŞİF ASİSTANI BİTİŞ -->
+</body>
+</html>

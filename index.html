@@ -28,48 +28,11 @@
     ]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            editorial: ['Cormorant Garamond', 'Georgia', 'serif'],
-          },
-          colors: {
-            emeraldDeep: {
-              950: '#04160b',
-              900: '#062314',
-              850: '#0a351e',
-              800: '#0d4427',
-              700: '#145b35',
-            },
-            brushedGold: {
-              100: '#fdf6dc',
-              200: '#f5d76e',
-              300: '#e6c153',
-              400: '#d4af37',
-              500: '#aa8220',
-              600: '#876414',
-            },
-          },
-          keyframes: {
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-4px)' },
-            }
-          },
-          animation: {
-            floatSlow: 'floatSlow 3s infinite ease-in-out',
-          }
-        }
-      }
-    }
-  </script>
+  
   <style>
     .gold-gradient-bg {
       background: linear-gradient(135deg, #f5d76e 0%, #d4af37 50%, #aa8220 100%);
@@ -107,9 +70,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-3 font-semibold">
         <a href="tel:+902126548580" class="text-brushedGold-200 hover:underline">0212 654 85 80</a>
-        <span class="text-brushedGold-500/50">|</span>
+        <span class="text-brushedGold-200">|</span>
         <a href="tel:+905074470007" class="text-brushedGold-200 hover:underline">0507 447 00 07</a>
-        <span class="text-brushedGold-500/50">|</span>
+        <span class="text-brushedGold-200">|</span>
         <a href="https://wa.me/905074470007?text=Merhaba%20Peyzajlab%2C%20peyzaj%20ve%20bah%C3%A7e%20uygulamas%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="text-emerald-300 hover:underline">WhatsApp</a>
       </div>
     </div>
@@ -142,7 +105,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2.5 rounded-xl border border-brushedGold-400/40 text-brushedGold-200 hover:bg-emeraldDeep-850">
+        <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" aria-controls="mobileNavDrawer" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-brushedGold-400/40 text-brushedGold-200 hover:bg-emeraldDeep-850">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -166,6 +129,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- 1. HERO VİTRİNİ -->
   <section id="anasayfa" class="relative overflow-hidden">
     <div class="relative min-h-[560px] lg:min-h-[630px] flex items-center">
@@ -487,18 +451,18 @@
         <form id="quoteForm" class="rounded-3xl bg-emeraldDeep-850/90 border border-brushedGold-400/50 p-6 sm:p-8 shadow-2xl space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Adınız Soyadınız</label>
+              <label for="nameInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Adınız Soyadınız</label>
               <input id="nameInput" type="text" required placeholder="Ad Soyad" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Telefon Numaranız</label>
+              <label for="phoneInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Telefon Numaranız</label>
               <input id="phoneInput" type="tel" required placeholder="05XX XXX XX XX" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">İlçe / Bölge</label>
+              <label for="regionSelect" class="block text-xs font-bold text-brushedGold-200 mb-1.5">İlçe / Bölge</label>
               <select id="regionSelect" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300">
                 <option>Yenice (Tekirdağ)</option>
                 <option>Yeniçiftlik (Tekirdağ)</option>
@@ -516,7 +480,7 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Hizmet Türü</label>
+              <label for="serviceSelect" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Hizmet Türü</label>
               <select id="serviceSelect" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300">
                 <option>Peyzaj Tasarımı &amp; Uygulama</option>
                 <option>Rulo Çim Serimi</option>
@@ -529,7 +493,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Yaklaşık Alan (m²) ve Notlarınız</label>
+            <label for="notesInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Yaklaşık Alan (m²) ve Notlarınız</label>
             <textarea id="notesInput" rows="3" placeholder="Örn: Yaklaşık 250 m² villa bahçesi, rulo çim ve taş yürüyüş yolu..." class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300"></textarea>
           </div>
 
@@ -542,6 +506,7 @@
   </section>
 
 <section aria-label="Hizmet ilkelerimiz" class="py-14 px-4 border-t border-brushedGold-500/25 bg-emeraldDeep-900"><div class="max-w-7xl mx-auto"><div class="text-center mb-8"><span class="text-xs uppercase tracking-widest text-brushedGold-200 font-bold">Hizmet İlkelerimiz</span><h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white mt-2">Doğaya Değer Katıyoruz, <span class="gold-text-foil">Güvenle Uyguluyoruz.</span></h2></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Şeffaf Fiyatlandırma</h3><p class="text-sm text-white/75 leading-relaxed">Projeye özel, açık ve anlaşılır tekliflendirme.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Profesyonel Uygulama</h3><p class="text-sm text-white/75 leading-relaxed">Planlı çalışma, özenli işçilik ve doğru malzeme seçimi.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Müşteri Odaklı Hizmet</h3><p class="text-sm text-white/75 leading-relaxed">Keşiften uygulamaya kadar düzenli iletişim.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Kalite ve Güven</h3><p class="text-sm text-white/75 leading-relaxed">Estetik, işlevsellik ve sürdürülebilirlik odaklı çözümler.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Proje Sonrası Destek</h3><p class="text-sm text-white/75 leading-relaxed">Bakım ve kullanım konusunda yönlendirme.</p></article></div></div></section>
+  </main>
   <!-- FOOTER -->
   <footer class="bg-emeraldDeep-950 border-t border-brushedGold-500/25 pt-12 pb-28 sm:pb-24 px-4 text-sm text-white/70">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -565,7 +530,7 @@
   <script>
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-    mobileMenuBtn?.addEventListener('click', () => mobileNavDrawer?.classList.toggle('hidden'));
+    mobileMenuBtn?.addEventListener('click', () => { const hidden = mobileNavDrawer?.classList.toggle('hidden'); mobileMenuBtn.setAttribute('aria-expanded', String(!hidden)); });
 
     function setService(val) {
       const sel = document.getElementById('serviceSelect');

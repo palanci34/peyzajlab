@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peyzajlab.com | Peyzaj Tasarım &amp; Uygulama — İstanbul, Tekirdağ, Çorlu, Silivri, Büyükçekmece, Çatalca</title>
   <meta name="description" content="Peyzajlab.com — Merkez: Küçükçekmece İstanbul. Yenice, Yeniçiftlik, Marmara Ereğlisi, Sultanköy, Çorlu, Gümüşyaka, Silivri, Selimpaşa, Kumburgaz, Celaliye, Mimarsinan ve Çatalca'da peyzaj tasarım ve rulo çim uygulama." />
-  <link rel="canonical" href="https://peyzajlab.com/" />
+  <link rel="canonical" href="https://www.peyzajlab.com/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LandscapingService",
     "name": "Peyzajlab.com — Peyzaj Tasarım & Uygulama",
-    "url": "https://peyzajlab.com/",
+    "url": "https://www.peyzajlab.com/",
     "email": "info@peyzajlab.com",
     "telephone": ["+90-212-654-85-80", "+90-507-447-00-07"],
     "foundingDate": "2015",
@@ -28,11 +28,48 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            editorial: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            emeraldDeep: {
+              950: '#04160b',
+              900: '#062314',
+              850: '#0a351e',
+              800: '#0d4427',
+              700: '#145b35',
+            },
+            brushedGold: {
+              100: '#fdf6dc',
+              200: '#f5d76e',
+              300: '#e6c153',
+              400: '#d4af37',
+              500: '#aa8220',
+              600: '#876414',
+            },
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-4px)' },
+            }
+          },
+          animation: {
+            floatSlow: 'floatSlow 3s infinite ease-in-out',
+          }
+        }
+      }
+    }
+  </script>
   <style>
     .gold-gradient-bg {
       background: linear-gradient(135deg, #f5d76e 0%, #d4af37 50%, #aa8220 100%);
@@ -57,7 +94,9 @@
       filter: contrast(1.08) saturate(1.08);
     }
   </style>
-
+<script>
+(function(){const paths = {"peyzaj1.jpeg": ["peyzaj1.jpeg", "peyzaj1.jpg", "peyzaj1.png", "peyzaj1..jpeg", "peyzaj1..jpg"], "once%20sonra2.jpeg": ["once%20sonra2.jpeg", "once%20sonra2.jpg", "once%20sonra2.png", "once%20sonra2..jpeg", "once%20sonra2..jpg", "sonra2.jpeg", "%C3%B6nce%20sonra2.jpeg"], "ana%20sayfa2.jpeg": ["ana%20sayfa2.jpeg", "ana%20sayfa2.jpg", "ana%20sayfa2.png", "ana%20sayfa2..jpeg", "ana%20sayfa2..jpg"], "drenaj1.jpeg": ["drenaj1.jpeg", "drenaj1.jpg", "drenaj1.png", "drenaj1..jpeg", "drenaj1..jpg"], "logo.jpeg": ["logo.jpeg", "logo.jpg", "logo.png", "logo..jpeg", "logo..jpg"], "villa%20ta%C5%9F%20s%C3%BCsleme2.jpeg": ["villa%20ta%C5%9F%20s%C3%BCsleme2.jpeg", "villa%20ta%C5%9F%20s%C3%BCsleme2.jpg", "villa%20ta%C5%9F%20s%C3%BCsleme2.png", "villa%20ta%C5%9F%20s%C3%BCsleme2..jpeg", "villa%20ta%C5%9F%20s%C3%BCsleme2..jpg"], "villa%20ta%C5%9F%20s%C3%BCsleme1.jpeg": ["villa%20ta%C5%9F%20s%C3%BCsleme1.jpeg", "villa%20ta%C5%9F%20s%C3%BCsleme1.jpg", "villa%20ta%C5%9F%20s%C3%BCsleme1.png", "villa%20ta%C5%9F%20s%C3%BCsleme1..jpeg", "villa%20ta%C5%9F%20s%C3%BCsleme1..jpg"], "villa2.jpeg": ["villa2.jpeg", "villa2.jpg", "villa2.png", "villa2..jpeg", "villa2..jpg"], "villa3.jpeg": ["villa3.jpeg", "villa3.jpg", "villa3.png", "villa3..jpeg", "villa3..jpg"], "villa1.jpeg": ["villa1.jpeg", "villa1.jpg", "villa1.png", "villa1..jpeg", "villa1..jpg"], "cim%20serim1.jpeg": ["cim%20serim1.jpeg", "cim%20serim1.jpg", "cim%20serim1.png", "cim%20serim1..jpeg", "cim%20serim1..jpg"], "once%20sonra1.jpeg": ["once%20sonra1.jpeg", "once%20sonra1.jpg", "once%20sonra1.png", "once%20sonra1..jpeg", "once%20sonra1..jpg", "sonra1.jpeg", "%C3%B6nce%20sonra1.jpeg"], "ana%20sayfa1.jpeg": ["ana%20sayfa1.jpeg", "ana%20sayfa1.jpg", "ana%20sayfa1.png", "ana%20sayfa1..jpeg", "ana%20sayfa1..jpg"], "drenaj2.jpeg": ["drenaj2.jpeg", "drenaj2.jpg", "drenaj2.png", "drenaj2..jpeg", "drenaj2..jpg"]}; const attempts=new WeakMap(); function fix(e){const el=e.target;if(!(el instanceof HTMLImageElement))return;const raw=el.getAttribute('src');const old=attempts.get(el);const list=old&&old.last===raw?old.list:paths[raw];if(!list)return;const i=list.indexOf(raw)+1;if(i<list.length){attempts.set(el,{list,last:list[i]});el.setAttribute('src',list[i]);}}document.addEventListener('error',fix,true);})();
+</script>
 </head>
 <body class="emerald-canvas text-white font-sans antialiased selection:bg-brushedGold-400 selection:text-emeraldDeep-950">
 
@@ -70,9 +109,9 @@
       </div>
       <div class="flex flex-wrap items-center gap-3 font-semibold">
         <a href="tel:+902126548580" class="text-brushedGold-200 hover:underline">0212 654 85 80</a>
-        <span class="text-brushedGold-200">|</span>
+        <span class="text-brushedGold-500/50">|</span>
         <a href="tel:+905074470007" class="text-brushedGold-200 hover:underline">0507 447 00 07</a>
-        <span class="text-brushedGold-200">|</span>
+        <span class="text-brushedGold-500/50">|</span>
         <a href="https://wa.me/905074470007?text=Merhaba%20Peyzajlab%2C%20peyzaj%20ve%20bah%C3%A7e%20uygulamas%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="text-emerald-300 hover:underline">WhatsApp</a>
       </div>
     </div>
@@ -86,7 +125,8 @@
           <img
             src="logo.jpeg"
             alt="Peyzajlab Logo"
-            class="w-full h-full object-contain logo-sharp" width="600" height="400" loading="eager" decoding="async" />
+            class="w-full h-full object-contain logo-sharp"
+          />
         </div>
         <div class="flex flex-col leading-none">
           <span class="font-editorial font-bold text-2xl sm:text-3xl tracking-[0.12em] gold-text-foil">PEYZAJLAB</span>
@@ -100,12 +140,12 @@
         <a href="#hizmetlerimiz" class="hover:text-brushedGold-200 transition">Hizmetlerimiz</a>
         <a href="#hakkimizda" class="hover:text-brushedGold-200 transition">Hakkımızda</a>
         <a href="#referanslar" class="hover:text-brushedGold-200 transition">Villa Projeleri</a>
-        <a href="#bolgeler" class="hover:text-brushedGold-200 transition">Hizmet Bölgeleri</a>
+        <a href="#bolgesel-seo" class="hover:text-brushedGold-200 transition">Hizmet Bölgeleri</a>
         <a href="#iletisim" class="hover:text-brushedGold-200 transition">İletişim</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" aria-controls="mobileNavDrawer" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-brushedGold-400/40 text-brushedGold-200 hover:bg-emeraldDeep-850">
+        <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" class="lg:hidden p-2.5 rounded-xl border border-brushedGold-400/40 text-brushedGold-200 hover:bg-emeraldDeep-850">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -124,19 +164,19 @@
       <a href="#hizmetlerimiz" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">Hizmetlerimiz</a>
       <a href="#hakkimizda" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">Hakkımızda</a>
       <a href="#referanslar" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">Villa Projeleri</a>
-      <a href="#bolgeler" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">Hizmet Bölgeleri</a>
+      <a href="#bolgesel-seo" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">Hizmet Bölgeleri</a>
       <a href="#iletisim" class="block py-2 px-3 rounded-lg text-sm text-white/85 hover:bg-emeraldDeep-900">İletişim</a>
     </div>
   </header>
 
-  <main id="main-content">
   <!-- 1. HERO VİTRİNİ -->
   <section id="anasayfa" class="relative overflow-hidden">
     <div class="relative min-h-[560px] lg:min-h-[630px] flex items-center">
       <img
         src="villa1.jpeg"
         alt="Peyzajlab Aydınlatmalı Villa ve Bahçe Peyzaj Uygulaması"
-        class="absolute inset-0 w-full h-full object-cover object-center" width="1344" height="756" fetchpriority="high" loading="eager" />
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
       <div class="absolute inset-0 bg-gradient-to-r from-emeraldDeep-950 via-emeraldDeep-950/90 to-emeraldDeep-900/35"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep-950 via-transparent to-emeraldDeep-950/60"></div>
 
@@ -176,7 +216,8 @@
               <img
                 src="logo.jpeg"
                 alt="Peyzajlab Kurumsal Logo"
-                class="w-full h-full object-contain logo-sharp" width="600" height="400" loading="eager" decoding="async" />
+                class="w-full h-full object-contain logo-sharp"
+              />
             </div>
             <div class="font-editorial font-bold text-3xl sm:text-4xl tracking-[0.12em] gold-text-foil">PEYZAJLAB</div>
             <p class="font-editorial italic text-xl text-brushedGold-200 mt-0.5 mb-5">Doğaya Değer Katıyoruz, Güvenle Uyguluyoruz.</p>
@@ -198,8 +239,8 @@
   </section>
   <section aria-label="PeyzajLab tanıtım görselleri" class="py-8 sm:py-12 px-4 bg-emeraldDeep-950 border-b border-brushedGold-400/20">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-      <figure class="overflow-hidden rounded-2xl border border-brushedGold-400/30"><img src="ana%20sayfa1.jpeg" alt="PeyzajLab profesyonel peyzaj tasarımı ve keşif teklifi" class="block w-full h-auto" width="1400" height="933" loading="lazy" decoding="async"></figure>
-      <figure class="overflow-hidden rounded-2xl border border-brushedGold-400/30"><img src="ana%20sayfa2.jpeg" alt="PeyzajLab — Doğaya Değer Katıyoruz, Güvenle Uyguluyoruz" class="block w-full h-auto" width="1400" height="788" loading="lazy" decoding="async"></figure>
+      <figure class="overflow-hidden rounded-2xl border border-brushedGold-400/30"><img src="ana%20sayfa1.jpeg" alt="PeyzajLab profesyonel peyzaj tasarımı ve keşif teklifi" width="1536" height="1024" class="block w-full h-auto" loading="eager" decoding="async"></figure>
+      <figure class="overflow-hidden rounded-2xl border border-brushedGold-400/30"><img src="ana%20sayfa2.jpeg" alt="PeyzajLab — Doğaya Değer Katıyoruz, Güvenle Uyguluyoruz" width="1648" height="928" class="block w-full h-auto" loading="eager" decoding="async"></figure>
     </div>
   </section>
 
@@ -309,7 +350,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl">
-          <img src="once%20sonra1.jpeg" alt="Villa Bahçesi Öncesi ve Sonrası Peyzaj Dönüşümü" class="block w-full h-auto object-contain" style="width:100%;height:auto;object-fit:contain" width="863" height="1023" loading="lazy" decoding="async" />
+          <img src="once%20sonra1.jpeg" alt="Villa Bahçesi Öncesi ve Sonrası Peyzaj Dönüşümü" class="block w-full h-auto object-contain" style="width:100%;height:auto;object-fit:contain" />
           <div class="p-6">
             <h3 class="text-lg font-extrabold text-white mb-1.5">Villa Bahçe Tasarımı &amp; Zeytinli Peyzaj (Öncesi / Sonrası)</h3>
             <p class="text-xs sm:text-sm text-white/80">Ham toprak alanın tesviyesi, doğal taş yürüyüş hattı, beyaz çakıl bordürler, lavanta ve zeytin ağacı uygulamasıyla yaşam alanına dönüştürülmesi.</p>
@@ -317,7 +358,7 @@
         </article>
 
         <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl">
-          <img src="once%20sonra2.jpeg" alt="Taş Yürüyüş Yolu ve Rulo Çim Uygulaması Öncesi Sonrası" class="block w-full h-auto object-contain" style="width:100%;height:auto;object-fit:contain" width="863" height="1077" loading="lazy" decoding="async" />
+          <img src="once%20sonra2.jpeg" alt="Taş Yürüyüş Yolu ve Rulo Çim Uygulaması Öncesi Sonrası" class="block w-full h-auto object-contain" style="width:100%;height:auto;object-fit:contain" />
           <div class="p-6">
             <h3 class="text-lg font-extrabold text-white mb-1.5">Taş Döşeme, Zemin Hazırlığı &amp; Anahtar Teslim Çim</h3>
             <p class="text-xs sm:text-sm text-white/80">Zemin tesviyesi ve doğal taş yol döşemesinin ardından rulo çim serimi ve çevre aydınlatması ile anahtar teslim villa bahçesi.</p>
@@ -325,7 +366,7 @@
         </article>
 
         <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl">
-          <img src="drenaj1.jpeg" alt="Otomatik Sulama Drenaj Altyapısı ve Çim Uygulaması" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" />
+          <img src="drenaj1.jpeg" alt="Otomatik Sulama Drenaj Altyapısı ve Çim Uygulaması" class="w-full h-64 object-cover" />
           <div class="p-6">
             <h3 class="text-lg font-extrabold text-white mb-1.5">Altyapı, Drenaj &amp; Otomatik Sulama Sistemi</h3>
             <p class="text-xs sm:text-sm text-white/80">Pop-up sulama başlıkları, drenaj hatları ve toprak iyileştirmesinin ardından homojen ve sağlıklı çim alanı kurulumu.</p>
@@ -333,19 +374,19 @@
         </article>
 
         <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl">
-          <img src="cim%20serim1.jpeg" alt="Taze Rulo Çim Serimi ve Bitkilendirme Sahası" class="w-full h-64 object-cover" width="863" height="1000" loading="lazy" decoding="async" />
+          <img src="cim%20serim1.jpeg" alt="Taze Rulo Çim Serimi ve Bitkilendirme Sahası" class="w-full h-64 object-cover" />
           <div class="p-6">
             <h3 class="text-lg font-extrabold text-white mb-1.5">Rulo Çim Serimi &amp; Ağaç-Çalı Dikimi</h3>
             <p class="text-xs sm:text-sm text-white/80">Saha ekibimiz tarafından taze rulo çimlerin sık ek yerleriyle serilmesi, silindirle oturulması ve süs bitkilerinin dikimi.</p>
           </div>
         </article>
 
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa2.jpeg" alt="Villa Bahçe Tasarımı" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Bahçe Tasarımı</h3></div></article>
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa3.jpeg" alt="Villa Peyzaj Uygulaması" class="w-full h-64 object-cover" width="825" height="1100" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Peyzaj Uygulaması</h3></div></article>
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa%20ta%C5%9F%20s%C3%BCsleme1.jpeg" alt="Dekoratif Taş Uygulaması" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Dekoratif Taş Uygulaması</h3></div></article>
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa%20ta%C5%9F%20s%C3%BCsleme2.jpeg" alt="Villa Bahçesi Taş Süsleme" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Bahçesi Taş Süsleme</h3></div></article>
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="drenaj2.jpeg" alt="Drenaj Altyapısı" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Drenaj Altyapısı</h3></div></article>
-        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="peyzaj1.jpeg" alt="Peyzaj Tasarım ve Uygulama" class="w-full h-64 object-cover" width="1100" height="619" loading="lazy" decoding="async" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Peyzaj Tasarım ve Uygulama</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa2.jpeg" alt="Villa Bahçe Tasarımı" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Bahçe Tasarımı</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa3.jpeg" alt="Villa Peyzaj Uygulaması" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Peyzaj Uygulaması</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa%20ta%C5%9F%20s%C3%BCsleme1.jpeg" alt="Dekoratif Taş Uygulaması" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Dekoratif Taş Uygulaması</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="villa%20ta%C5%9F%20s%C3%BCsleme2.jpeg" alt="Villa Bahçesi Taş Süsleme" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Villa Bahçesi Taş Süsleme</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="drenaj2.jpeg" alt="Drenaj Altyapısı" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Drenaj Altyapısı</h3></div></article>
+        <article class="rounded-3xl overflow-hidden bg-emeraldDeep-850/90 border border-brushedGold-400/45 shadow-xl"><img src="peyzaj1.jpeg" alt="Peyzaj Tasarım ve Uygulama" loading="lazy" class="w-full h-64 object-cover" /><div class="p-6"><h3 class="text-lg font-extrabold text-white">Peyzaj Tasarım ve Uygulama</h3></div></article>
       </div>
     </div>
   </section>
@@ -393,7 +434,7 @@
           </div>
         </div>
         <div class="lg:col-span-4">
-          <img id="regionImage" src="peyzaj1.jpeg" alt="Peyzaj uygulaması örnek görseli" class="w-full h-56 object-cover rounded-2xl border border-brushedGold-400/40" width="1100" height="619" loading="lazy" decoding="async" />
+          <img id="regionImage" src="peyzaj1.jpeg" alt="Peyzaj uygulaması örnek görseli" class="w-full h-56 object-cover rounded-2xl border border-brushedGold-400/40" />
         </div>
       </div>
 
@@ -451,18 +492,18 @@
         <form id="quoteForm" class="rounded-3xl bg-emeraldDeep-850/90 border border-brushedGold-400/50 p-6 sm:p-8 shadow-2xl space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="nameInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Adınız Soyadınız</label>
+              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Adınız Soyadınız</label>
               <input id="nameInput" type="text" required placeholder="Ad Soyad" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300" />
             </div>
             <div>
-              <label for="phoneInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Telefon Numaranız</label>
+              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Telefon Numaranız</label>
               <input id="phoneInput" type="tel" required placeholder="05XX XXX XX XX" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="regionSelect" class="block text-xs font-bold text-brushedGold-200 mb-1.5">İlçe / Bölge</label>
+              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">İlçe / Bölge</label>
               <select id="regionSelect" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300">
                 <option>Yenice (Tekirdağ)</option>
                 <option>Yeniçiftlik (Tekirdağ)</option>
@@ -480,7 +521,7 @@
               </select>
             </div>
             <div>
-              <label for="serviceSelect" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Hizmet Türü</label>
+              <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Hizmet Türü</label>
               <select id="serviceSelect" class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300">
                 <option>Peyzaj Tasarımı &amp; Uygulama</option>
                 <option>Rulo Çim Serimi</option>
@@ -493,7 +534,7 @@
           </div>
 
           <div>
-            <label for="notesInput" class="block text-xs font-bold text-brushedGold-200 mb-1.5">Yaklaşık Alan (m²) ve Notlarınız</label>
+            <label class="block text-xs font-bold text-brushedGold-200 mb-1.5">Yaklaşık Alan (m²) ve Notlarınız</label>
             <textarea id="notesInput" rows="3" placeholder="Örn: Yaklaşık 250 m² villa bahçesi, rulo çim ve taş yürüyüş yolu..." class="w-full rounded-xl bg-emeraldDeep-950 border border-brushedGold-400/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-brushedGold-300"></textarea>
           </div>
 
@@ -506,8 +547,8 @@
   </section>
 
 <section aria-label="Hizmet ilkelerimiz" class="py-14 px-4 border-t border-brushedGold-500/25 bg-emeraldDeep-900"><div class="max-w-7xl mx-auto"><div class="text-center mb-8"><span class="text-xs uppercase tracking-widest text-brushedGold-200 font-bold">Hizmet İlkelerimiz</span><h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white mt-2">Doğaya Değer Katıyoruz, <span class="gold-text-foil">Güvenle Uyguluyoruz.</span></h2></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Şeffaf Fiyatlandırma</h3><p class="text-sm text-white/75 leading-relaxed">Projeye özel, açık ve anlaşılır tekliflendirme.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Profesyonel Uygulama</h3><p class="text-sm text-white/75 leading-relaxed">Planlı çalışma, özenli işçilik ve doğru malzeme seçimi.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Müşteri Odaklı Hizmet</h3><p class="text-sm text-white/75 leading-relaxed">Keşiften uygulamaya kadar düzenli iletişim.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Kalite ve Güven</h3><p class="text-sm text-white/75 leading-relaxed">Estetik, işlevsellik ve sürdürülebilirlik odaklı çözümler.</p></article><article class="rounded-2xl border border-brushedGold-400/30 bg-emeraldDeep-950 p-5"><span aria-hidden="true" class="text-brushedGold-200 text-xl">✓</span><h3 class="font-bold text-brushedGold-200 mt-2 mb-2">Proje Sonrası Destek</h3><p class="text-sm text-white/75 leading-relaxed">Bakım ve kullanım konusunda yönlendirme.</p></article></div></div></section>
-  </main>
-  <!-- FOOTER -->
+  <section id="bolgesel-seo" class="py-16 px-4 border-t border-brushedGold-400/30"><div class="max-w-7xl mx-auto"><h2 class="font-editorial text-4xl text-brushedGold-200 mb-4">Tekirdağ ve Çevresinde Peyzaj Hizmetleri</h2><p class="text-white/80 mb-6">Bahçenize uygun hizmetleri ve bölgesel çözümlerimizi inceleyin.</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-peyzaj/">Tekirdağ peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/yeniciftlik-peyzaj/">Yeniçiftlik peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/yenice-peyzaj/">Yenice peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/marmara-ereglisi-peyzaj/">Marmara Ereğlisi peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/sultankoy-peyzaj/">Sultanköy peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/corlu-peyzaj/">Çorlu peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/gumusyaka-peyzaj/">Gümüşyaka peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/silivri-peyzaj/">Silivri peyzaj →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-rulo-cim/">Tekirdağ rulo çim serimi →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-otomatik-sulama/">Tekirdağ otomatik sulama →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-villa-bahcesi/">Tekirdağ villa bahçe tasarımı →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-bahce-drenaji/">Tekirdağ bahçe drenajı →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-bahce-tesviye/">Tekirdağ bahçe tesviye →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-yuruyus-yolu/">Tekirdağ taş yürüyüş yolu →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-800" href="/tekirdag-bitkilendirme/">Tekirdağ bahçe bitkilendirme →</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-850" href="/buyukcekmece-peyzaj/">Büyükçekmece peyzaj</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-850" href="/celaliye-peyzaj/">Celaliye peyzaj</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-850" href="/kumburgaz-peyzaj/">Kumburgaz peyzaj</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-850" href="/mimarsinan-peyzaj/">Mimarsinan peyzaj</a><a class="rounded-xl border border-brushedGold-400/30 p-4 bg-emeraldDeep-900 text-brushedGold-200 hover:bg-emeraldDeep-850" href="/suleymanpasa-peyzaj/">Süleymanpaşa peyzaj</a></div></div></section>
+<!-- FOOTER -->
   <footer class="bg-emeraldDeep-950 border-t border-brushedGold-500/25 pt-12 pb-28 sm:pb-24 px-4 text-sm text-white/70">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
       <div><strong class="font-editorial text-2xl text-brushedGold-200">PeyzajLab.com</strong><p class="mt-2 font-semibold text-brushedGold-200">Doğaya Değer Katıyoruz, Güvenle Uyguluyoruz.</p><p class="mt-3 leading-relaxed">Villa bahçeleri, konutlar ve açık yaşam alanları için tasarımdan uygulamaya profesyonel peyzaj çözümleri.</p></div>
@@ -530,7 +571,7 @@
   <script>
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-    mobileMenuBtn?.addEventListener('click', () => { const hidden = mobileNavDrawer?.classList.toggle('hidden'); mobileMenuBtn.setAttribute('aria-expanded', String(!hidden)); });
+    mobileMenuBtn?.addEventListener('click', () => mobileNavDrawer?.classList.toggle('hidden'));
 
     function setService(val) {
       const sel = document.getElementById('serviceSelect');
@@ -644,10 +685,7 @@
         document.getElementById('regionProvince').textContent = data.province;
         document.getElementById('regionTitle').textContent = data.title;
         document.getElementById('regionDesc').textContent = data.desc;
-        const regionImage = document.getElementById('regionImage');
-        const imageSizes = {"ana%20sayfa1.jpeg": [1400, 933], "ana%20sayfa2.jpeg": [1400, 788], "cim%20serim1.jpeg": [863, 1000], "drenaj1.jpeg": [1100, 619], "drenaj2.jpeg": [1100, 619], "logo.jpeg": [600, 400], "once%20sonra1.jpeg": [863, 1023], "once%20sonra2.jpeg": [863, 1077], "peyzaj1.jpeg": [1100, 619], "villa%20ta%C5%9F%20s%C3%BCsleme1.jpeg": [1100, 619], "villa%20ta%C5%9F%20s%C3%BCsleme2.jpeg": [1100, 619], "villa1.jpeg": [1344, 756], "villa2.jpeg": [1100, 619], "villa3.jpeg": [825, 1100]};
-        if (imageSizes[data.img]) { [regionImage.width, regionImage.height] = imageSizes[data.img]; }
-        regionImage.src = data.img;
+        document.getElementById('regionImage').src = data.img;
         document.getElementById('regionWhatsappBtn').href = `https://wa.me/905074470007?text=${encodeURIComponent('Merhaba Peyzajlab, ' + data.label + ' bölgesi için keşif ve teklif almak istiyorum.')}`;
 
         const regionSelect = document.getElementById('regionSelect');
